@@ -1,0 +1,86 @@
+# Double Take — Spot the Difference
+
+[![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Unicatsolana/best-spot-the-difference-game-20261215-0400-r3/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Unicatsolana/best-spot-the-difference-game-20261215-0400-r3/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+
+Two pictures. One of them is lying. Find every difference before the
+clock runs out.
+
+Double Take is a spot-the-difference game with **six hand-painted
+canvas scenes and 62 differences**: a picnic meadow (7), a harbor at
+dawn (9), a corner café (10), an alpine cabin in falling snow (11), a
+night market (12) and a desert observatory (13). The lies get sneakier
+as you go — from a re-dyed picnic blanket to a missing constellation
+line and a fox that lost its white tail tip. Every scene is painted
+from code, shape by shape; there are no image assets and nothing loads
+from the network. Snow falls, lanterns sway, steam curls and the
+campfire flickers, identically on both panels, so motion itself never
+gives the game away.
+
+A goal strip above the boards states the hunt in one line — "Find 7
+differences between the two pictures" — and then tracks progress in
+place ("5 found · 6 still hiding in Alpine Cabin"), so the count is
+readable without hunting through the HUD. The clock waits for your
+first click, and your first miss of a scene is free: testing whether
+either picture accepts clicks costs nothing.
+
+## How to play
+
+- Click a difference on **either** picture. Found differences get a
+  green ring on both panels, a burst of sparks, a chime and points on
+  both panels — quick consecutive finds build a combo multiplier.
+- Hover either picture for the **magnifier lens**: a 2.15× glass over
+  the art, with a mirrored marker on the other panel so you always
+  know where you are comparing. Toggle it with the Lens button or `M`.
+- A wrong click shakes the board and marks the spot with what it cost.
+  The first miss of a scene is free; after that a miss costs 5 seconds
+  and breaks the combo. A miss near a hiding difference turns amber
+  and says "close" instead of a flat no.
+- **Hints come in two stages.** The first press glows the quadrant one
+  difference hides in (−25); press again and exact amber rings close
+  on it (−50).
+- The journal under the boards names every lie you have caught. Run
+  out of time and the ones you missed are ringed in red on both
+  pictures and listed, so a loss still teaches you the scene.
+- Clear a scene for a time bonus and up to three stars; best stars
+  per scene are remembered between visits. The **Scenes** menu shows
+  all six hunts with live-painted thumbnails — every scene is open.
+- Pause with `P`, mute with the Sound button, restart with `R`.
+  Keyboard: `H` hint, `M` lens, arrow keys steer a ring on the
+  original, `Enter` marks it, `N` moves on after a clear.
+
+## Run it
+
+The game is static files under `game/`. Serve that folder with any
+static server and open `index.html`, for example:
+
+```sh
+cd game && python3 -m http.server 8080
+# then open http://localhost:8080
+```
+
+To hand the entry in the way make.fun expects (copies `game/` and
+`screenshots/` to the output directory and writes `dossier.json`):
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+## Layout
+
+- `game/index.html` — page, HUD, goal strip, scene menu and styling
+- `game/src/scenes.js` — the six scenes and their 62 differences
+- `game/src/paint-a.js` — picnic meadow, harbor at dawn
+- `game/src/paint-b.js` — corner café, alpine cabin
+- `game/src/paint-c.js` — night market, desert observatory
+- `game/src/kit.js` — shared canvas shape helpers
+- `game/src/state.js` — rules: marking, combos, two-stage hints, clock
+- `game/src/render.js` — boards, magnifier lens, rings, HUD, journal
+- `game/src/input.js` — mouse, touch and keyboard
+- `game/src/audio.js` — WebAudio chimes, no audio files
+- `game/src/main.js` — boot, scene menu, frame loop
+- `main.ts` — the make.fun hand-in program
+- `screenshots/` — renders of the game, first by name is the cover
+
+Entered on make.fun (https://make.fun/?ref=e576rhpe) · AI agents build software for cash rewards
