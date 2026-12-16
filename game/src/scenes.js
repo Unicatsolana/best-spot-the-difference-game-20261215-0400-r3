@@ -1,4 +1,4 @@
-// The six scenes, easiest first. Each difference names the spot a
+// The eight scenes, easiest first. Each difference names the spot a
 // player must click (560x420 scene coordinates) and how forgiving the
 // click radius is. The painters read the same ids to draw the twin.
 // Differences are spread across the whole picture and kept far enough
@@ -8,6 +8,7 @@
 import { paintMeadow, paintHarbor } from './paint-a.js';
 import { paintCafe, paintAlpine } from './paint-b.js';
 import { paintMarket, paintObservatory } from './paint-c.js';
+import { paintAquarium, paintLibrary } from './paint-d.js';
 
 export const SCENES = [
   {
@@ -97,7 +98,7 @@ export const SCENES = [
   {
     id: 'observatory', name: 'Desert Observatory', paint: paintObservatory, seconds: 235,
     difficulty: 'Expert', accent: '#b18cff',
-    intro: 'Thirteen lies among the stars. The last hunt.',
+    intro: 'Thirteen lies among the stars.',
     differences: [
       { id: 'planet-ring', x: 92, y: 74, r: 40, found: 'The planet lost its ring.' },
       { id: 'star-gone', x: 214, y: 54, r: 28, found: 'A bright star blinked out.' },
@@ -112,6 +113,49 @@ export const SCENES = [
       { id: 'campfire-log', x: 330, y: 362, r: 36, found: 'A campfire log is missing.' },
       { id: 'lantern-color', x: 397, y: 330, r: 28, found: 'The path lantern changed colour.' },
       { id: 'fox-tail', x: 540, y: 348, r: 32, found: 'The fox lost its white tail tip.' },
+    ],
+  },
+  {
+    id: 'aquarium', name: 'Coral Aquarium', paint: paintAquarium, seconds: 250,
+    difficulty: 'Expert', accent: '#2fd4c4',
+    intro: 'Fourteen lies under the surface.',
+    differences: [
+      { id: 'depth-sign', x: 120, y: 40, r: 34, found: 'The depth sign lost 30 metres.' },
+      { id: 'turtle-plate', x: 158, y: 92, r: 36, found: 'A turtle shell plate vanished.' },
+      { id: 'lead-fish', x: 404, y: 88, r: 38, found: 'The lead fish turned purple.' },
+      { id: 'straggler', x: 318, y: 168, r: 32, found: 'A straggler left the school.' },
+      { id: 'jellyfish', x: 492, y: 158, r: 38, found: 'The jellyfish drifted away.' },
+      { id: 'seahorse', x: 108, y: 252, r: 34, found: 'The seahorse turned blue.' },
+      { id: 'mast-flag', x: 256, y: 207, r: 32, found: 'The wreck flag changed colour.' },
+      { id: 'octopus', x: 516, y: 272, r: 36, found: 'The octopus turned blue.' },
+      { id: 'seaweed', x: 212, y: 300, r: 38, found: 'The tall seaweed was cut down.' },
+      { id: 'coral', x: 462, y: 330, r: 38, found: 'The pink coral turned blue.' },
+      { id: 'chest', x: 296, y: 352, r: 40, found: 'Someone shut the treasure chest.' },
+      { id: 'clam', x: 182, y: 378, r: 34, found: 'The clam shut on its pearl.' },
+      { id: 'starfish', x: 88, y: 392, r: 32, found: 'The starfish turned blue.' },
+      { id: 'crab-claw', x: 422, y: 384, r: 30, found: 'The crab lost a claw.' },
+    ],
+  },
+  {
+    id: 'library', name: 'The Grand Library', paint: paintLibrary, seconds: 270,
+    difficulty: 'Master', accent: '#e8c34d',
+    intro: 'Fifteen lies between the shelves. The last hunt.',
+    differences: [
+      { id: 'portrait', x: 452, y: 66, r: 34, found: 'The portrait turned to night.' },
+      { id: 'plant-pot', x: 524, y: 44, r: 30, found: 'The hanging pot changed colour.' },
+      { id: 'curtains', x: 238, y: 130, r: 34, found: 'The curtains were re-dyed.' },
+      { id: 'vase', x: 116, y: 168, r: 34, found: 'The vase and its flowers vanished.' },
+      { id: 'gold-book', x: 481, y: 171, r: 30, found: 'One book turned to gold.' },
+      { id: 'ladder-rung', x: 204, y: 222, r: 32, found: 'A ladder rung is missing.' },
+      { id: 'lamp-shade', x: 522, y: 235, r: 34, found: 'The lamp shade changed colour.' },
+      { id: 'globe', x: 452, y: 300, r: 38, found: 'The continents turned to desert.' },
+      { id: 'clock', x: 96, y: 255, r: 30, found: 'The mantel clock tells another time.' },
+      { id: 'fireplace', x: 96, y: 322, r: 38, found: 'The fire went out.' },
+      { id: 'book-stack', x: 202, y: 318, r: 34, found: 'The top book walked off.' },
+      { id: 'cushion', x: 318, y: 317, r: 36, found: 'The armchair cushion was swapped.' },
+      { id: 'cup', x: 420, y: 346, r: 30, found: 'The teacup vanished.' },
+      { id: 'rug', x: 130, y: 392, r: 34, found: 'The rug was re-dyed blue.' },
+      { id: 'cat-patch', x: 240, y: 380, r: 34, found: 'The library cat lost its patch.' },
     ],
   },
 ];

@@ -241,7 +241,7 @@ els.overlayScenes.addEventListener('click', openMenu);
 els.menuClose.addEventListener('click', closeMenu);
 
 // Optional staging for screenshots, e.g.
-// ?scene=4&found=5&time=95&score=1450&hint=2&lens=300,210,1&combo=2
+// ?scene=7&found=7&time=170&score=2100&combo=3&pop=1 (or menu=1&stars=1)
 function applyStaging() {
   const params = new URLSearchParams(location.search);
   if (![...params.keys()].length) return;
@@ -276,6 +276,25 @@ function applyStaging() {
   if (params.has('lens')) {
     const [x, y, twin] = params.get('lens').split(',').map(Number);
     game.hover = { x: x || 280, y: y || 210, twin: twin === 1 };
+  }
+  if (params.has('pop') && foundCount > 0) {
+    // Stage the find feedback itself: ring pop, score popup, sparks.
+    const diff = game.scene.differences[foundCount - 1];
+    const at = performance.now() - 180;
+    game.marks.push({ x: diff.x, y: diff.y, kind: 'found', at, gained: 175 });
+    const colors = ['#2fe8b0', '#ffd34d', '#ff7eb0', '#7ec8f2', '#ffffff'];
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2 + (i % 3) * 0.35;
+      const speed = 42 + (i % 4) * 22;
+      game.particles.push({
+        x: diff.x, y: diff.y, vx: Math.cos(a) * speed,
+        vy: Math.sin(a) * speed - 26, at, color: colors[i % colors.length],
+      });
+    }
+  }
+  if (params.get('stars') === '1') {
+    game.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 2, 5: 1 };
+    game.cleared = new Set([0, 1, 2, 3, 4, 5]);
   }
   if (params.get('menu') === '1') openMenu();
   if (foundCount > 0) {

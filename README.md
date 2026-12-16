@@ -7,16 +7,17 @@
 Two pictures. One of them is lying. Find every difference before the
 clock runs out.
 
-Double Take is a spot-the-difference game with **six hand-painted
-canvas scenes and 62 differences**: a picnic meadow (7), a harbor at
+Double Take is a spot-the-difference game with **eight hand-painted
+canvas scenes and 91 differences**: a picnic meadow (7), a harbor at
 dawn (9), a corner café (10), an alpine cabin in falling snow (11), a
-night market (12) and a desert observatory (13). The lies get sneakier
-as you go — from a re-dyed picnic blanket to a missing constellation
-line and a fox that lost its white tail tip. Every scene is painted
-from code, shape by shape; there are no image assets and nothing loads
-from the network. Snow falls, lanterns sway, steam curls and the
-campfire flickers, identically on both panels, so motion itself never
-gives the game away.
+night market (12), a desert observatory (13), a coral aquarium (14)
+and a grand library (15). The lies get sneakier as you go — from a
+re-dyed picnic blanket to a missing ladder rung and a turtle that lost
+one plate of its shell. Every scene is painted from code, shape by
+shape; there are no image assets and nothing loads from the network.
+Snow falls, lanterns sway, bubbles rise and the campfire flickers,
+identically on both panels, so motion itself never gives the game
+away.
 
 A goal strip above the boards states the hunt in one line — "Find 7
 differences between the two pictures" — and then tracks progress in
@@ -30,7 +31,7 @@ either picture accepts clicks costs nothing.
 - Click a difference on **either** picture. Found differences get a
   green ring on both panels, a burst of sparks, a chime and points on
   both panels — quick consecutive finds build a combo multiplier.
-- Hover either picture for the **magnifier lens**: a 2.15× glass over
+- Hover either picture for the **magnifier lens**: a 2.4× glass over
   the art, with a mirrored marker on the other panel so you always
   know where you are comparing. Toggle it with the Lens button or `M`.
 - A wrong click shakes the board and marks the spot with what it cost.
@@ -45,7 +46,7 @@ either picture accepts clicks costs nothing.
   pictures and listed, so a loss still teaches you the scene.
 - Clear a scene for a time bonus and up to three stars; best stars
   per scene are remembered between visits. The **Scenes** menu shows
-  all six hunts with live-painted thumbnails — every scene is open.
+  all eight hunts with live-painted thumbnails — every scene is open.
 - Pause with `P`, mute with the Sound button, restart with `R`.
   Keyboard: `H` hint, `M` lens, arrow keys steer a ring on the
   original, `Enter` marks it, `N` moves on after a clear.
@@ -70,10 +71,11 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ## Layout
 
 - `game/index.html` — page, HUD, goal strip, scene menu and styling
-- `game/src/scenes.js` — the six scenes and their 62 differences
+- `game/src/scenes.js` — the eight scenes and their 91 differences
 - `game/src/paint-a.js` — picnic meadow, harbor at dawn
 - `game/src/paint-b.js` — corner café, alpine cabin
 - `game/src/paint-c.js` — night market, desert observatory
+- `game/src/paint-d.js` — coral aquarium, grand library
 - `game/src/kit.js` — shared canvas shape helpers
 - `game/src/state.js` — rules: marking, combos, two-stage hints, clock
 - `game/src/render.js` — boards, magnifier lens, rings, HUD, journal

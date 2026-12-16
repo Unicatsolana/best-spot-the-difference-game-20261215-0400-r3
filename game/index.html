@@ -23,24 +23,24 @@
       #171126;
     color: var(--ink);
     font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-    padding: 10px 20px 16px;
+    padding: 8px 14px 10px;
   }
-  .wrap { max-width: 1240px; margin: 0 auto; }
+  .wrap { max-width: 1256px; margin: 0 auto; }
   header {
     display: flex; align-items: flex-end; justify-content: space-between;
     gap: 18px; flex-wrap: wrap; margin-bottom: 8px;
   }
-  .brand h1 { font-size: 34px; letter-spacing: 0.5px; line-height: 1; font-weight: 800; }
+  .brand h1 { font-size: 31px; letter-spacing: 0.5px; line-height: 1; font-weight: 800; }
   .brand h1 .take { color: var(--accent); }
   .brand p { color: var(--ink-dim); margin-top: 4px; font-size: 14.5px; }
   .brand p b { color: var(--ink); font-weight: 600; }
   .hud { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
   .stat {
     background: var(--panel); border: 1px solid var(--panel-edge);
-    border-radius: 14px; padding: 6px 16px 7px; min-width: 104px; text-align: center;
+    border-radius: 14px; padding: 5px 15px 6px; min-width: 96px; text-align: center;
   }
   .stat .label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-dim); }
-  .stat .value { font-size: 27px; font-weight: 800; line-height: 1.15; }
+  .stat .value { font-size: 25px; font-weight: 800; line-height: 1.15; }
   .stat.remaining { border-color: var(--accent); background: #33234a; }
   .stat.remaining .value { color: var(--accent); }
   .stat.time.low .value { color: var(--danger); }
@@ -72,8 +72,8 @@
   .goalstrip .goal-main { font-size: 17px; font-weight: 800; }
   .goalstrip .goal-main .n { color: var(--accent); }
   .goalstrip .goal-side { font-size: 13.5px; color: var(--ink-dim); text-align: right; }
-  .boards { display: flex; gap: 18px; justify-content: center; }
-  .board { position: relative; flex: 1 1 0; max-width: 592px; }
+  .boards { display: flex; gap: 14px; justify-content: center; }
+  .board { position: relative; flex: 1 1 0; }
   .board .tag {
     position: absolute; top: 10px; left: 12px; z-index: 3;
     background: rgba(23, 17, 38, 0.78); color: var(--ink);
@@ -119,9 +119,9 @@
   .message { margin-left: auto; font-size: 16px; color: var(--ink-dim); min-height: 22px; text-align: right; }
   .message b { color: var(--accent-2); }
   .message.bad b { color: var(--danger); }
-  .journal { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; min-height: 24px; }
+  .journal { display: flex; flex-wrap: nowrap; overflow: hidden; gap: 7px; margin-top: 7px; min-height: 24px; }
   .journal .chip {
-    font-size: 13px; color: #c9f5e6; background: rgba(46, 125, 107, 0.28);
+    flex: none; white-space: nowrap; font-size: 13px; color: #c9f5e6; background: rgba(46, 125, 107, 0.28);
     border: 1px solid rgba(94, 224, 192, 0.45); border-radius: 999px; padding: 4px 12px;
   }
   .journal .chip.missed {
@@ -153,21 +153,21 @@
   .card .big { font-size: 21px; color: var(--ink); font-weight: 700; margin-top: 12px; }
   .card .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
   .card .row button { font-size: 17px; padding: 12px 30px; margin: 0; }
-  .menu-card { max-width: 880px; }
-  .menu-card h2 { font-size: 30px; }
-  .menu-card .sub { margin-bottom: 20px; }
+  .menu-card { max-width: 1060px; padding: 20px 26px; }
+  .menu-card h2 { font-size: 27px; }
+  .menu-card .sub { margin-bottom: 14px; }
   .scene-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: left;
   }
   .scene-card {
     background: #1d1533; border: 2px solid var(--panel-edge); border-radius: 16px;
-    padding: 10px; cursor: pointer; color: var(--ink); font: inherit;
+    padding: 8px; cursor: pointer; color: var(--ink); font: inherit;
     box-shadow: none; text-align: left;
   }
   .scene-card:hover { border-color: var(--accent); filter: none; }
   .scene-card.now { border-color: var(--accent-2); }
   .scene-card canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; display: block; }
-  .scene-card .name { font-weight: 800; font-size: 16.5px; margin: 9px 2px 2px; }
+  .scene-card .name { font-weight: 800; font-size: 15px; margin: 7px 2px 1px; }
   .scene-card .meta { color: var(--ink-dim); font-size: 13px; margin: 0 2px 3px; line-height: 1.45; }
   .scene-card .meta .st { color: var(--accent); letter-spacing: 2px; }
   @media (max-width: 760px) {
@@ -185,13 +185,9 @@
   <header>
     <div class="brand">
       <h1>Double <span class="take">Take</span></h1>
-      <p>Spot the difference · <b id="scene-name">Picnic Meadow</b> · 6 scenes, 62 differences</p>
+      <p>Spot the difference · <b id="scene-name">Picnic Meadow</b> · 8 scenes, 91 differences</p>
     </div>
     <div class="hud">
-      <div class="stat remaining">
-        <div class="label">Still hiding</div>
-        <div class="value" id="hud-remaining">7</div>
-      </div>
       <div class="stat">
         <div class="label">Found</div>
         <div class="value" id="hud-found">0 / 7</div>
@@ -212,7 +208,6 @@
   </header>
 
   <div class="timerbar" id="timerbar"><div class="fill" id="timer-fill"></div></div>
-  <div class="pips" id="pips" aria-label="Differences found"></div>
 
   <div class="goalstrip" aria-live="polite">
     <div class="goal-main" id="goal-main">Find <span class="n">7 differences</span> between the two pictures</div>
@@ -263,7 +258,7 @@
 
 <div class="overlay" id="menu">
   <div class="card menu-card">
-    <h2>Six scenes, sixty-two lies</h2>
+    <h2>Eight scenes, ninety-one lies</h2>
     <p class="sub">Two pictures. One of them is lying. Pick a hunt — every scene
       is open, and the lies get sneakier as you go.</p>
     <div class="scene-grid" id="scene-grid"></div>

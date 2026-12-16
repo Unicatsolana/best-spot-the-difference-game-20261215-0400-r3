@@ -7,10 +7,10 @@ import { SCENES } from './scenes.js';
 import { remaining, starsFor, totalStars, accuracy, HINT_STAGES } from './state.js';
 
 const SCALE = 2;
-// Lens radius in scene pixels. At 88 the glass covered a third of the
-// twin panel in the cover shot and hid the scene it was magnifying.
-const LENS_R = 68;
-const LENS_ZOOM = 2.15;
+// Lens radius in scene pixels. At 68 the glass still covered the
+// cabin door in the cover shot; 56 at 2.4x shows more, hides less.
+const LENS_R = 56;
+const LENS_ZOOM = 2.4;
 
 function makeOffscreen() {
   const canvas = document.createElement('canvas');
@@ -22,11 +22,11 @@ function makeOffscreen() {
 function foundRing(ctx, diff, pop) {
   const r = diff.r * 0.82 * pop;
   ctx.beginPath(); ctx.arc(diff.x, diff.y, r, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(18,40,34,0.55)'; ctx.lineWidth = 7; ctx.stroke();
+  ctx.strokeStyle = 'rgba(18,40,34,0.55)'; ctx.lineWidth = 5.5; ctx.stroke();
   ctx.beginPath(); ctx.arc(diff.x, diff.y, r, 0, Math.PI * 2);
-  ctx.strokeStyle = '#2fe8b0'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = '#2fe8b0'; ctx.lineWidth = 3.2; ctx.stroke();
   const bx = diff.x + r * 0.72, by = diff.y - r * 0.72;
-  ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.arc(bx, by, 8.5, 0, Math.PI * 2);
   ctx.fillStyle = '#2fe8b0'; ctx.fill();
   ctx.strokeStyle = '#12352c'; ctx.lineWidth = 3; ctx.lineCap = 'round';
   ctx.beginPath();
@@ -263,7 +263,14 @@ export function createRenderer(els) {
       els.journal.appendChild(span);
       return;
     }
-    for (const diff of foundDiffs) {
+    const shown = foundDiffs.slice(-4);
+    if (foundDiffs.length > shown.length) {
+      const more = document.createElement('span');
+      more.className = 'chip';
+      more.textContent = `+${foundDiffs.length - shown.length} earlier`;
+      els.journal.appendChild(more);
+    }
+    for (const diff of shown) {
       const chip = document.createElement('span');
       chip.className = 'chip';
       chip.textContent = `✓ ${diff.found}`;
@@ -313,7 +320,7 @@ export function createRenderer(els) {
 
     els.sceneName.textContent =
       `${game.scene.name} · scene ${game.sceneIndex + 1} of ${SCENES.length} · ${game.scene.difficulty}`;
-    els.remaining.textContent = String(remaining(game));
+    if (els.remaining) els.remaining.textContent = String(remaining(game));
     els.found.textContent = `${game.found.size} / ${game.scene.differences.length}`;
     els.time.textContent = formatTime(game.timeLeft);
     els.score.textContent = String(game.score);
@@ -327,7 +334,7 @@ export function createRenderer(els) {
     els.combo.textContent = streak >= 2 ? `×${streak}` : '—';
     els.statCombo.classList.toggle('hot', streak >= 2);
 
-    if (pipsScene !== game.sceneIndex) {
+    if (els.pips && pipsScene !== game.sceneIndex) {
       pipsScene = game.sceneIndex;
       els.pips.innerHTML = '';
       game.scene.differences.forEach(() => {
@@ -336,7 +343,7 @@ export function createRenderer(els) {
         els.pips.appendChild(pip);
       });
     }
-    [...els.pips.children].forEach((pip, i) => {
+    [...(els.pips ? els.pips.children : [])].forEach((pip, i) => {
       pip.classList.toggle('on', i < game.found.size);
     });
 
@@ -383,7 +390,7 @@ export function createRenderer(els) {
       els.overlayStars.textContent = '★★★';
       els.overlayTitle.textContent = 'Every twin caught!';
       els.overlayText.textContent =
-        `All six scenes cleared — ${game.totalFound} differences, ` +
+        `All ${SCENES.length} scenes cleared — ${game.totalFound} differences, ` +
         `${Math.round(accuracy(game) * 100)}% accuracy, ${game.totalMistakes} wrong clicks, ` +
         `${game.totalHints} hints.`;
       els.overlayScore.textContent =

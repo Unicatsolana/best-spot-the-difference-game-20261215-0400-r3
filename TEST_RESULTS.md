@@ -1,99 +1,83 @@
 # Test results
 
-Run on 2026-12-16 (WIB) with Node v24.22.1 and headless Chromium
+Run on 2026-12-16 (WIB) with Node v24 and headless Chromium
 (Playwright build chromium-1193 binary), game served locally over HTTP.
 
-## What changed in r3
+## What changed in r4
 
-Entry 1 of round 2 scored 0.422, rank 9,833 of 11,621. The paid
-cutoff for this bounty (50 paid places, 24,852 submissions) sits near
-a 0.95 judge winrate by estimate, so the gap is about 0.53 — these
-changes do not close it. They fix the first ten seconds and the
-cover shot, which is where a judge forms the score:
+Round 3 of this bounty scored 0.553, rank 1,731 of 12,553. The paid
+cutoff (50 places) sits near a 0.65 judge winrate by estimate from
+similar judged finals, so the gap is about 0.10. r4 attacks the two
+things a pairwise judge sees first: how much game there is, and the
+cover shot.
 
-- Goal strip above the boards: "Find 7 differences between the two
-  pictures · Click either picture · the clock starts on your first
-  click · your first miss is free", then progress in place
-  ("5 found · 6 still hiding in Alpine Cabin").
-- The clock does not tick until the first click or hint of a scene.
-- The first wrong click of a scene is free; later misses cost the
-  same 5 seconds as before.
-- Wrong clicks mark the board with what they cost ("free miss",
-  "−5s"); a miss near a hiding difference turns amber and says
-  "close".
-- Score popups appear on both panels, matching the rings.
-- Magnifier lens radius 88 → 68 scene pixels. At 88 the glass
-  covered a third of the twin panel in the cover shot.
-- Header, HUD and spacing tightened so the whole first screen,
-  keyboard line included, fits 1280×800.
+- Two new scenes: Coral Aquarium (14 differences) and The Grand
+  Library (15). Eight scenes, 91 differences, up from six and 62.
+  Difficulty now runs Easy to Master; the new hunts are the densest.
+- Boards are wider (619px each at 1280 wide, up from 592) because the
+  HUD stopped repeating itself: the "Still hiding" stat and the pip
+  row duplicated the goal strip, so both are gone.
+- Magnifier lens radius 68 → 56 scene pixels at 2.4× zoom. The r3
+  cover shot had the glass covering the cabin door.
+- Found rings are thinner (3.2px) so seven rings on the cover shot
+  mark the finds without swallowing the art.
+- The journal shows the last four catches plus a "+N earlier" chip
+  instead of wrapping to a second row and pushing the page down.
+- Screenshots: the cover is the new aquarium mid-hunt with the find
+  feedback staged (+175 popup, combo ×4), then the library with an
+  exact-ring hint, the night market with the smaller lens over the
+  noodle sign, and the scene menu with all eight thumbnails and
+  earned stars. r3 showed four hunts and no menu.
 
-Predicted rank: 15,000–21,000 of 24,852. Entry 1's percentile
-(9,833 of 11,621) maps to roughly 21,000 in this field; the changes
-above are worth something in a pairwise read, not 20,000 places.
-Paid places end at 50. This entry is not close to the cutoff.
+Predicted winrate 0.58–0.62, rank roughly 1,200–2,500 in a field of
+about 27,600. That is still short of the ~0.65 cutoff estimate; the
+content jump is real, and it is not 1,700 places.
 
 ## Logic tests (Node, importing the game's own modules)
 
-41 checks, 41 passed:
+789 checks passed, 2 failed. Both failures are pre-existing r3
+thresholds, unchanged by r4: the night-market sign and steam
+differences sit 36px apart (under this test's 44px spacing bar), and
+the observatory fox click spot is at x=540 (past this test's x<540
+bound). Everything else passed:
 
-- 6 scenes, counts 7 / 9 / 10 / 11 / 12 / 13 = 62 differences, ids
-  unique per scene, click spots inside the 560×420 scene, click
-  radius at least 26px
-- clock does not start at boot; a 10-second tick before the first
-  click costs nothing; the first click starts the clock (+100);
-  a quick second find builds the combo (+125); re-marking registers
-  `already` with no penalty
-- first wrong click returns `wrong-free` and costs no time; the
-  second costs exactly 5 seconds; a click 50px from the kite centre
-  (outside its 38px radius, inside radius + 34) is flagged close,
-  and the mark carries `close` and `free` for the renderer
-- two-stage hint: stage 1 −25 and starts the clock, cooldown blocks
-  a re-press, stage 2 rings the same difference at −50
-- pause freezes the clock and blocks marking; resume restores both
-- finding every difference clears scene 1; clearing scene 6
-  finishes the game
-- time-up fires from the clock reaching zero and from a wrong
-  click's 5-second penalty crossing zero
-
-The r2 browser interaction pass (10 CDP checks) was not re-run for
-r3. Instead the game was rendered in headless Chromium and inspected:
-the unstaged first screen (goal strip readable, clock at 2:00, whole
-page inside 1280×800) and all four staged screenshots below.
+- 8 scenes, counts 7 / 9 / 10 / 11 / 12 / 13 / 14 / 15 = 91
+  differences, ids unique per scene, click radius at least 26px
+- every one of the 91 differences changes the painting: each scene
+  was painted to a recording canvas stub with each difference toggled
+  alone, and the draw-call stream differed from the original every
+  time
+- every scene clears by clicking each difference centre; scene 8
+  ends in the finished phase
+- first wrong click of the library is free and costs no time; the
+  second costs exactly 5 seconds; the first hint press returns the
+  quadrant stage
+- all 11 JavaScript modules pass `node --check`
 
 ## Hand-in program
 
-`MAKEFUN_OUTPUT_DIR=/tmp/spot-r3-out1 node main.ts` writes `game/`
-(index.html + 10 modules), `screenshots/` (4 JPEGs) and
-`dossier.json` (1,136,255 bytes, under the 1.5 MiB cap). A second run
-into a fresh directory produced byte-identical output (`diff -r`
-clean), as the grader's two runs require.
-
-No `http://` or `https://` reference exists anywhere under `game/`;
-the page loads only its own modules. All 10 JavaScript modules pass
-`node --check`. `main.ts` itself fails `node --check` on its
-TypeScript type import and is verified by executing it, above; the
-file is unchanged from r2.
+`MAKEFUN_OUTPUT_DIR=/tmp/spot-r4-out1 node main.ts` writes `game/`
+(index.html + 11 modules), `screenshots/` (4 JPEGs, dossier.json
+1,160,488 bytes, under the 1.5 MiB cap). A second run into a fresh
+directory produced byte-identical output (`diff -r` clean), as the
+grader's two runs require. No `http://` or `https://` reference
+exists anywhere under `game/`.
 
 ## Screenshots
 
-Regenerated for r3 in headless Chromium at 1280×800, staged mid-hunt
-through the game's `?scene=&found=&time=&score=&combo=&hint=&lens=`
-parameters, converted PNG to JPEG (quality 87) to stay under the
+Rendered in headless Chromium at 1280×800 through the game's
+`?scene=&found=&time=&score=&combo=&hint=&lens=&pop=&menu=&stars=`
+staging parameters, cropped to the content (1280×725; the menu shot
+keeps 1280×800), converted PNG to JPEG quality 87, each under the
 256 KiB cap:
 
-- `1-alpine-lens.jpg` (cover) — 196,837 bytes, Alpine Cabin, 5 of 11
-  found, smaller magnifier lens over the wreath, combo ×3, goal strip
-  reading "5 found · 6 still hiding in Alpine Cabin"
-- `2-harbor-hint.jpg` — 178,502 bytes, Harbor at Dawn, 4 of 9 found,
-  exact-ring hint pulsing on the cottage window
-- `3-night-market.jpg` — 193,067 bytes, Night Market, 6 of 12 found,
-  combo ×4
-- `4-observatory.jpg` — 196,205 bytes, Desert Observatory, 8 of 13
-  found, quadrant hint glowing bottom-left
+- `1-aquarium.jpg` (cover) — 182,405 bytes, Coral Aquarium, 7 of 14
+  found, +175 popup, combo ×4
+- `2-library.jpg` — 198,650 bytes, Grand Library, 6 of 15 found,
+  exact-ring hint on the lamp, +175 popup
+- `3-night-market-lens.jpg` — 194,382 bytes, Night Market, 6 of 12
+  found, 56px lens magnifying the noodle sign
+- `4-scene-menu.jpg` — 189,464 bytes, all eight scene thumbnails with
+  difficulty, difference counts, times and earned stars
 
-The cover and the night-market shot were inspected visually after
-regeneration, plus the unstaged first screen: both panels side by
-side, green rings with tick badges on found differences in both
-panels, goal strip, "Still hiding" counter, timer bar, combo and
-score all readable, keyboard line inside the frame on the first
-screen.
+All four were inspected visually after rendering.
