@@ -4,6 +4,13 @@ import { SCENES } from './scenes.js';
 
 export const WRONG_CLICK_SECONDS = 5;
 export const COMBO_WINDOW_MS = 7000;
+// Blitz mode: one 60-second clock for the whole run. Every find buys
+// 3 seconds back (capped at 90 on the clock), a wrong click still
+// costs 5, and clearing a scene moves straight to the next hunt with
+// the same clock running. The run ends when the clock does.
+export const BLITZ_SECONDS = 60;
+export const BLITZ_FIND_SECONDS = 3;
+export const BLITZ_MAX_SECONDS = 90;
 // Hints come in two stages for the same hiding difference: first the
 // quadrant glows (cheap, vague), then exact rings (dearer, certain).
 export const HINT_STAGES = [
@@ -14,6 +21,7 @@ export const HINT_STAGES = [
 export function newGame() {
   return {
     sceneIndex: 0,
+    mode: 'classic', // classic | blitz
     score: 0,
     cleared: new Set(),
     stars: {}, // sceneIndex -> best stars this run
@@ -52,6 +60,25 @@ export function freshScene(sceneIndex) {
   };
 }
 
+// Start (or restart) a blitz run on the given scene: fresh score and
+// counters, 60 seconds on the clock, clock waits for the first click
+// like a classic scene so reading the goal strip is free.
+export function startBlitz(game, sceneIndex = game.sceneIndex) {
+  const stars = game.stars;
+  const cleared = game.cleared;
+  Object.assign(game, freshScene(sceneIndex));
+  game.sceneIndex = sceneIndex;
+  game.mode = 'blitz';
+  game.score = 0;
+  game.cleared = cleared;
+  game.stars = stars;
+  game.totalFound = 0;
+  game.totalMistakes = 0;
+  game.totalHints = 0;
+  game.timeLeft = BLITZ_SECONDS;
+  return game;
+}
+
 export function remaining(game) {
   return game.scene.differences.length - game.found.size;
 }
@@ -86,7 +113,14 @@ export function markSpot(game, x, y, now) {
     game.lastFindAt = now;
     const gained = 100 + Math.min(game.combo, 8) * 25;
     game.score += gained;
-    game.marks.push({ x: nearest.x, y: nearest.y, kind: 'found', at: now, gained });
+    // In blitz a find buys time back; the mark carries the bonus so
+    // the score popup can show "+175 · +3s" where the eye already is.
+    let bonus = 0;
+    if (game.mode === 'blitz') {
+      bonus = BLITZ_FIND_SECONDS;
+      game.timeLeft = Math.min(BLITZ_MAX_SECONDS, game.timeLeft + bonus);
+    }
+    game.marks.push({ x: nearest.x, y: nearest.y, kind: 'found', at: now, gained, bonus });
     for (let i = 0; i < 16; i++) {
       const a = (i / 16) * Math.PI * 2 + (i % 3) * 0.35;
       const speed = 42 + (i % 4) * 22;
@@ -117,7 +151,9 @@ export function markSpot(game, x, y, now) {
 }
 
 export function clearScene(game) {
-  game.timeBonus = Math.round(game.timeLeft) * 2;
+  // Blitz pays no time bonus: the seconds left are worth more as the
+  // next scene's clock than as points.
+  game.timeBonus = game.mode === 'blitz' ? 0 : Math.round(game.timeLeft) * 2;
   game.score += game.timeBonus;
   game.cleared.add(game.sceneIndex);
   game.stars[game.sceneIndex] = Math.max(game.stars[game.sceneIndex] || 0, starsFor(game));

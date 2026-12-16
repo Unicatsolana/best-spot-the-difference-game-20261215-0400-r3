@@ -1,7 +1,8 @@
 // Double Take — a spot-the-difference game, handed in for make.fun.
 // The game is the static site under game/ (index.html plus ES modules,
-// no build step, no network): eight hand-painted canvas scenes, a
-// magnifier lens, two-stage hints, combos and a scene menu. This
+// no build step, no network): ten hand-painted canvas scenes, a
+// magnifier lens, two-stage hints, combos, a blitz mode and a scene
+// menu. This
 // program copies game/ and screenshots/ into the output directory and
 // writes dossier.json there with the kit's vendored buildDossier,
 // which is the summary the judge reads.

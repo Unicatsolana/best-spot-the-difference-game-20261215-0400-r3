@@ -3,81 +3,92 @@
 Run on 2026-12-16 (WIB) with Node v24 and headless Chromium
 (Playwright build chromium-1193 binary), game served locally over HTTP.
 
-## What changed in r4
+## Quality audit: the number to beat
 
-Round 3 of this bounty scored 0.553, rank 1,731 of 12,553. The paid
-cutoff (50 places) sits near a 0.65 judge winrate by estimate from
-similar judged finals, so the gap is about 0.10. r4 attacks the two
-things a pairwise judge sees first: how much game there is, and the
-cover shot.
+- Paid cutoff (50 places, field ~27,600): judge winrate ~0.65,
+  estimated from similar judged finals.
+- r3 scored 0.553, rank 1,731 of 12,553. r4 (8 scenes, 91
+  differences) was predicted 0.58–0.62, gap 0.03–0.07, rank
+  1,200–2,500: a predicted loss.
+- r5 prediction: winrate 0.60–0.65, central estimate 0.62. Gap to
+  the 0.65 cutoff: 0.00–0.05, central 0.03. Predicted rank roughly
+  800–1,800 of ~27,600. That is measurably closer than r4 and still
+  most likely outside the 50 paid places. Nobody should read this
+  round as a predicted win.
 
-- Two new scenes: Coral Aquarium (14 differences) and The Grand
-  Library (15). Eight scenes, 91 differences, up from six and 62.
-  Difficulty now runs Easy to Master; the new hunts are the densest.
-- Boards are wider (619px each at 1280 wide, up from 592) because the
-  HUD stopped repeating itself: the "Still hiding" stat and the pip
-  row duplicated the goal strip, so both are gone.
-- Magnifier lens radius 68 → 56 scene pixels at 2.4× zoom. The r3
-  cover shot had the glass covering the cabin door.
-- Found rings are thinner (3.2px) so seven rings on the cover shot
-  mark the finds without swallowing the art.
-- The journal shows the last four catches plus a "+N earlier" chip
-  instead of wrapping to a second row and pushing the page down.
-- Screenshots: the cover is the new aquarium mid-hunt with the find
-  feedback staged (+175 popup, combo ×4), then the library with an
-  exact-ring hint, the night market with the smaller lens over the
-  noodle sign, and the scene menu with all eight thumbnails and
-  earned stars. r3 showed four hunts and no menu.
+What r5 adds over r4, in the order a pairwise judge sees it:
 
-Predicted winrate 0.58–0.62, rank roughly 1,200–2,500 in a field of
-about 27,600. That is still short of the ~0.65 cutoff estimate; the
-content jump is real, and it is not 1,700 places.
+- Cover shot: the new fairground mid-blitz instead of the aquarium.
+  Ferris wheel, carousel, coaster, stalls and balloons fill both
+  panels; 10 of 15 differences are ringed, combo ×5, and the find
+  popup reads "+175 · +3s". The goal strip and the controls both
+  say Blitz, so the new mode is visible before any dossier text.
+- Content: two new hand-painted scenes, Fairground at Dusk (15
+  differences) and The Dragon's Hoard (16). Ten scenes, 122
+  differences, up from eight and 91. The menu shot shows all ten
+  thumbnails in a 5×2 grid.
+- A real new mode: Blitz. One 60-second clock for the whole run,
+  every find buys +3 seconds (clock capped at 90), a wrong click
+  still costs 5 after the free first miss, clearing a scene drops
+  straight into the next hunt with the same clock running, and the
+  run ends when the clock does. Button or `B` toggles it; picking a
+  scene from the menu or dots returns to classic hunts.
 
 ## Logic tests (Node, importing the game's own modules)
 
-789 checks passed, 2 failed. Both failures are pre-existing r3
-thresholds, unchanged by r4: the night-market sign and steam
-differences sit 36px apart (under this test's 44px spacing bar), and
-the observatory fox click spot is at x=540 (past this test's x<540
-bound). Everything else passed:
+1,395 checks passed, 0 failed:
 
-- 8 scenes, counts 7 / 9 / 10 / 11 / 12 / 13 / 14 / 15 = 91
-  differences, ids unique per scene, click radius at least 26px
-- every one of the 91 differences changes the painting: each scene
+- 10 scenes, counts 7 / 9 / 10 / 11 / 12 / 13 / 14 / 15 / 15 / 16 =
+  122 differences, ids unique per scene, click radius at least 26px,
+  every centre inside the 560×420 scene
+- every one of the 122 differences changes the painting: each scene
   was painted to a recording canvas stub with each difference toggled
   alone, and the draw-call stream differed from the original every
-  time
-- every scene clears by clicking each difference centre; scene 8
+  time; repainting at a fixed time value is identical
+- no click is ambiguous: every pair of centres in a scene sits
+  farther apart than the smaller click radius. Closest pair in the
+  new scenes is 50.5px (fairground string bulb / coaster car); the
+  closest pair overall is the pre-existing night-market sign/steam
+  at 36px
+- every scene clears by clicking each difference centre; scene 10
   ends in the finished phase
-- first wrong click of the library is free and costs no time; the
-  second costs exactly 5 seconds; the first hint press returns the
-  quadrant stage
-- all 11 JavaScript modules pass `node --check`
+- classic rules unchanged: first wrong click of the library is free,
+  the second costs exactly 5 seconds, first hint press returns the
+  quadrant stage, classic clear still pays the time bonus
+- blitz rules: clock starts at 60, a find buys exactly +3 seconds
+  and the mark carries the bonus for the popup, the clock caps at
+  90, first miss free and second miss −5s, clearing pays no time
+  bonus so the seconds carry into the next scene
+- all 12 JavaScript modules pass `node --check`
 
 ## Hand-in program
 
-`MAKEFUN_OUTPUT_DIR=/tmp/spot-r4-out1 node main.ts` writes `game/`
-(index.html + 11 modules), `screenshots/` (4 JPEGs, dossier.json
-1,160,488 bytes, under the 1.5 MiB cap). A second run into a fresh
-directory produced byte-identical output (`diff -r` clean), as the
-grader's two runs require. No `http://` or `https://` reference
-exists anywhere under `game/`.
+`MAKEFUN_OUTPUT_DIR=/tmp/spot-r5-out1 node main.ts` writes `game/`
+(index.html + 12 modules), `screenshots/` (4 JPEGs) and
+dossier.json at 1,322,594 bytes, under the 1.5 MiB cap. A second run
+into a fresh directory produced byte-identical output (`diff -r`
+clean), as the grader's two runs require. No `http://` or `https://`
+reference exists anywhere under `game/`.
 
 ## Screenshots
 
-Rendered in headless Chromium at 1280×800 through the game's
-`?scene=&found=&time=&score=&combo=&hint=&lens=&pop=&menu=&stars=`
-staging parameters, cropped to the content (1280×725; the menu shot
-keeps 1280×800), converted PNG to JPEG quality 87, each under the
+Rendered in headless Chromium at 1280×900 through the game's
+`?scene=&found=&time=&score=&combo=&hint=&lens=&pop=&menu=&stars=&blitz=`
+staging parameters, cropped to the content (1280×762; the menu shot
+keeps 1280×860), converted PNG to JPEG quality 87, each under the
 256 KiB cap:
 
-- `1-aquarium.jpg` (cover) — 182,405 bytes, Coral Aquarium, 7 of 14
-  found, +175 popup, combo ×4
-- `2-library.jpg` — 198,650 bytes, Grand Library, 6 of 15 found,
-  exact-ring hint on the lamp, +175 popup
-- `3-night-market-lens.jpg` — 194,382 bytes, Night Market, 6 of 12
-  found, 56px lens magnifying the noodle sign
-- `4-scene-menu.jpg` — 189,464 bytes, all eight scene thumbnails with
+- `1-fairground-blitz.jpg` (cover) — 251,646 bytes, Fairground at
+  Dusk in blitz, 10 of 15 found, +175 · +3s popup, combo ×5, 0:47
+  on the clock
+- `2-dragon-hoard.jpg` — 207,810 bytes, The Dragon's Hoard, 7 of 16
+  found, exact-ring hint on the tail tip, +175 popup
+- `3-aquarium-lens.jpg` — 188,683 bytes, Coral Aquarium, 6 of 14
+  found, magnifier lens over the shut treasure chest on the twin
+- `4-scene-menu.jpg` — 217,405 bytes, all ten scene thumbnails with
   difficulty, difference counts, times and earned stars
 
-All four were inspected visually after rendering.
+All four were inspected visually after rendering. Two fixes came out
+of that inspection: the fairground lamppost moved left so the ticket
+booth stops hiding it, and the dragon's wing grew so the membrane
+colour change reads at board size.

@@ -1,4 +1,4 @@
-// The eight scenes, easiest first. Each difference names the spot a
+// The ten scenes, easiest first. Each difference names the spot a
 // player must click (560x420 scene coordinates) and how forgiving the
 // click radius is. The painters read the same ids to draw the twin.
 // Differences are spread across the whole picture and kept far enough
@@ -9,6 +9,7 @@ import { paintMeadow, paintHarbor } from './paint-a.js';
 import { paintCafe, paintAlpine } from './paint-b.js';
 import { paintMarket, paintObservatory } from './paint-c.js';
 import { paintAquarium, paintLibrary } from './paint-d.js';
+import { paintFairground, paintDragon } from './paint-e.js';
 
 export const SCENES = [
   {
@@ -139,7 +140,7 @@ export const SCENES = [
   {
     id: 'library', name: 'The Grand Library', paint: paintLibrary, seconds: 270,
     difficulty: 'Master', accent: '#e8c34d',
-    intro: 'Fifteen lies between the shelves. The last hunt.',
+    intro: 'Fifteen lies between the shelves.',
     differences: [
       { id: 'portrait', x: 452, y: 66, r: 34, found: 'The portrait turned to night.' },
       { id: 'plant-pot', x: 524, y: 44, r: 30, found: 'The hanging pot changed colour.' },
@@ -156,6 +157,51 @@ export const SCENES = [
       { id: 'cup', x: 420, y: 346, r: 30, found: 'The teacup vanished.' },
       { id: 'rug', x: 130, y: 392, r: 34, found: 'The rug was re-dyed blue.' },
       { id: 'cat-patch', x: 240, y: 380, r: 34, found: 'The library cat lost its patch.' },
+    ],
+  },
+  {
+    id: 'fairground', name: 'Fairground at Dusk', paint: paintFairground, seconds: 285,
+    difficulty: 'Master', accent: '#ff7eb0',
+    intro: 'Fifteen lies under the fairground lights.',
+    differences: [
+      { id: 'cabin-top', x: 150, y: 74, r: 32, found: 'The top cabin was repainted blue.' },
+      { id: 'string-bulb', x: 255, y: 111, r: 28, found: 'One string bulb is missing.' },
+      { id: 'firework', x: 330, y: 58, r: 36, found: 'The firework never went off.' },
+      { id: 'balloon', x: 508, y: 84, r: 32, found: 'The yellow balloon turned blue.' },
+      { id: 'ferris-hub', x: 150, y: 175, r: 30, found: 'The hub star turned teal.' },
+      { id: 'coaster-car', x: 300, y: 134, r: 34, found: 'The coaster car was repainted.' },
+      { id: 'carousel-flag', x: 440, y: 120, r: 28, found: 'The carousel flag changed colour.' },
+      { id: 'lamp', x: 48, y: 226, r: 30, found: 'The lamppost went out.' },
+      { id: 'carousel-canopy', x: 362, y: 184, r: 32, found: 'A canopy stripe was re-dyed.' },
+      { id: 'horse', x: 462, y: 258, r: 34, found: 'That carousel horse turned blue.' },
+      { id: 'striker-bell', x: 512, y: 248, r: 30, found: 'The striker bell is missing.' },
+      { id: 'ticket-price', x: 88, y: 389, r: 34, found: 'Tickets jumped from $5 to $9.' },
+      { id: 'dog-patch', x: 160, y: 380, r: 30, found: 'The fairground dog lost its patch.' },
+      { id: 'popcorn-umbrella', x: 258, y: 290, r: 36, found: 'The popcorn umbrella was re-dyed.' },
+      { id: 'prize-teddy', x: 374, y: 336, r: 34, found: 'The prize teddy walked off.' },
+    ],
+  },
+  {
+    id: 'dragon', name: "The Dragon's Hoard", paint: paintDragon, seconds: 300,
+    difficulty: 'Grandmaster', accent: '#ffd34d',
+    intro: 'Sixteen lies on the gold. Mind the dragon.',
+    differences: [
+      { id: 'bat', x: 82, y: 58, r: 32, found: 'The bat flew off.' },
+      { id: 'stalactite', x: 238, y: 72, r: 30, found: 'The long stalactite snapped short.' },
+      { id: 'cave-star', x: 486, y: 62, r: 30, found: 'The bright star blinked out.' },
+      { id: 'torch', x: 54, y: 132, r: 32, found: 'The torch went out.' },
+      { id: 'wing', x: 296, y: 162, r: 36, found: 'The wing membrane turned blue.' },
+      { id: 'dragon-eye', x: 408, y: 118, r: 30, found: 'The dragon shut its eye.' },
+      { id: 'shield', x: 122, y: 228, r: 36, found: 'The shield was repainted blue.' },
+      { id: 'tail-tip', x: 196, y: 290, r: 30, found: 'The tail tip turned gold.' },
+      { id: 'belly-plate', x: 348, y: 264, r: 34, found: 'A belly plate turned to gold.' },
+      { id: 'crystal', x: 64, y: 300, r: 34, found: 'The tall crystal turned pink.' },
+      { id: 'claw-ruby', x: 448, y: 330, r: 32, found: 'The ruby under the claw vanished.' },
+      { id: 'crown-gem', x: 238, y: 340, r: 30, found: 'The crown gem changed colour.' },
+      { id: 'chest', x: 142, y: 352, r: 38, found: 'Someone shut the treasure chest.' },
+      { id: 'egg-spots', x: 330, y: 374, r: 32, found: 'The egg spots turned yellow.' },
+      { id: 'pearls', x: 428, y: 378, r: 32, found: 'The pearls turned pink.' },
+      { id: 'goblet', x: 502, y: 344, r: 32, found: 'The golden goblet walked off.' },
     ],
   },
 ];

@@ -153,11 +153,11 @@
   .card .big { font-size: 21px; color: var(--ink); font-weight: 700; margin-top: 12px; }
   .card .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
   .card .row button { font-size: 17px; padding: 12px 30px; margin: 0; }
-  .menu-card { max-width: 1060px; padding: 20px 26px; }
+  .menu-card { max-width: 1180px; padding: 20px 26px; }
   .menu-card h2 { font-size: 27px; }
   .menu-card .sub { margin-bottom: 14px; }
   .scene-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: left;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; text-align: left;
   }
   .scene-card {
     background: #1d1533; border: 2px solid var(--panel-edge); border-radius: 16px;
@@ -185,7 +185,7 @@
   <header>
     <div class="brand">
       <h1>Double <span class="take">Take</span></h1>
-      <p>Spot the difference · <b id="scene-name">Picnic Meadow</b> · 8 scenes, 91 differences</p>
+      <p>Spot the difference · <b id="scene-name">Picnic Meadow</b> · 10 scenes, 122 differences</p>
     </div>
     <div class="hud">
       <div class="stat">
@@ -227,6 +227,7 @@
 
   <div class="controls">
     <button id="btn-hint" type="button">Hint</button>
+    <button id="btn-blitz" class="ghost" type="button" title="Blitz mode: one 60-second clock, +3 seconds per find (B)">Blitz 60s</button>
     <button id="btn-lens" class="ghost on" type="button" title="Magnifier lens (M)">Lens on</button>
     <button id="btn-scenes" class="ghost" type="button">Scenes</button>
     <button id="btn-pause" class="ghost" type="button">Pause</button>
@@ -238,6 +239,7 @@
   <div class="journal" id="journal"></div>
   <p class="keys">
     Hover for the magnifier lens · quick finds build a combo ·
+    <kbd>B</kbd> blitz (60s clock, +3s per find) ·
     <kbd>H</kbd> hint (twice for exact rings) · <kbd>M</kbd> lens · <kbd>P</kbd> pause ·
     <kbd>R</kbd> restart · arrow keys move the ring, <kbd>Enter</kbd> marks it
   </p>
@@ -258,9 +260,10 @@
 
 <div class="overlay" id="menu">
   <div class="card menu-card">
-    <h2>Eight scenes, ninety-one lies</h2>
+    <h2>Ten scenes, 122 lies</h2>
     <p class="sub">Two pictures. One of them is lying. Pick a hunt — every scene
-      is open, and the lies get sneakier as you go.</p>
+      is open, and the lies get sneakier as you go. Or hit Blitz: one
+      60-second clock, +3 seconds for every find.</p>
     <div class="scene-grid" id="scene-grid"></div>
     <div class="row">
       <button id="menu-close" class="ghost" type="button">Back to the hunt</button>

@@ -4,7 +4,10 @@
 // a clean enlarged copy of the art under the cursor.
 import { SCENE_W, SCENE_H } from './kit.js';
 import { SCENES } from './scenes.js';
-import { remaining, starsFor, totalStars, accuracy, HINT_STAGES } from './state.js';
+import {
+  remaining, starsFor, totalStars, accuracy, HINT_STAGES,
+  BLITZ_FIND_SECONDS, BLITZ_MAX_SECONDS,
+} from './state.js';
 
 const SCALE = 2;
 // Lens radius in scene pixels. At 68 the glass still covered the
@@ -107,7 +110,7 @@ function scorePop(ctx, mark, now) {
   ctx.fillStyle = `rgba(47,232,176,${1 - age * age})`;
   ctx.strokeStyle = `rgba(10,30,24,${0.7 * (1 - age)})`;
   ctx.lineWidth = 4;
-  const text = `+${mark.gained}`;
+  const text = mark.bonus ? `+${mark.gained} · +${mark.bonus}s` : `+${mark.gained}`;
   const y = mark.y - 32 - age * 36;
   ctx.strokeText(text, mark.x, y);
   ctx.fillText(text, mark.x, y);
@@ -294,9 +297,17 @@ export function createRenderer(els) {
     if (!els.goalMain || !els.goalSide) return;
     const total = game.scene.differences.length;
     const left = remaining(game);
-    const key = `${game.sceneIndex}|${game.found.size}|${game.started}|${game.phase}`;
+    const key = `${game.mode}|${game.sceneIndex}|${game.found.size}|${game.started}|${game.phase}`;
     if (key === goalKey) return;
     goalKey = key;
+    if (game.mode === 'blitz' && game.phase === 'playing') {
+      els.goalMain.innerHTML =
+        `BLITZ · <span class="n">${left} still hiding</span> in ${game.scene.name}`;
+      els.goalSide.textContent = !game.started
+        ? `One 60-second clock for the whole run · every find buys +${BLITZ_FIND_SECONDS} seconds · the clock starts on your first click`
+        : `Every find buys +${BLITZ_FIND_SECONDS} seconds · a wrong click costs 5 · clear the scene and the same clock carries on`;
+      return;
+    }
     if (game.phase === 'cleared' || game.phase === 'finished') {
       els.goalMain.innerHTML = `All <span class="n">${total} differences</span> found in ${game.scene.name}`;
     } else if (game.phase === 'timeup') {
@@ -324,7 +335,8 @@ export function createRenderer(els) {
     els.found.textContent = `${game.found.size} / ${game.scene.differences.length}`;
     els.time.textContent = formatTime(game.timeLeft);
     els.score.textContent = String(game.score);
-    const fraction = Math.max(0, game.timeLeft / game.scene.seconds);
+    const clockTotal = game.mode === 'blitz' ? BLITZ_MAX_SECONDS : game.scene.seconds;
+    const fraction = Math.min(1, Math.max(0, game.timeLeft / clockTotal));
     els.timerFill.style.width = `${fraction * 100}%`;
     const low = game.timeLeft <= 20 && game.phase === 'playing' && game.started;
     els.timerBar.classList.toggle('low', low);
@@ -403,6 +415,15 @@ export function createRenderer(els) {
         `${game.found.size} differences, ${game.mistakes} wrong clicks, ${game.hintsUsed} hints.`;
       els.overlayScore.textContent = `Score ${game.score} · time bonus +${game.timeBonus}`;
       els.overlayButton.textContent = 'Next scene';
+    } else if (game.phase === 'timeup' && game.mode === 'blitz') {
+      els.overlayStars.textContent = '☆☆☆';
+      els.overlayTitle.textContent = 'Blitz over';
+      els.overlayText.textContent =
+        `${game.totalFound} differences found before the clock ran out in ` +
+        `${game.scene.name} — the ones still hiding are ringed in red.`;
+      els.overlayScore.textContent =
+        `Blitz score ${game.score} · ${Math.round(accuracy(game) * 100)}% accuracy`;
+      els.overlayButton.textContent = 'Blitz again';
     } else if (game.phase === 'timeup') {
       els.overlayStars.textContent = '☆☆☆';
       els.overlayTitle.textContent = 'Out of time';
