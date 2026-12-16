@@ -356,8 +356,8 @@ function applyStaging() {
     }
   }
   if (params.get('stars') === '1') {
-    game.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 2, 5: 1, 6: 2, 7: 1 };
-    game.cleared = new Set([0, 1, 2, 3, 4, 5, 6, 7]);
+    game.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 2, 5: 1, 6: 2, 7: 1, 8: 2, 9: 1, 10: 1 };
+    game.cleared = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   }
   if (params.get('menu') === '1') openMenu();
   if (foundCount > 0) {

@@ -1,4 +1,4 @@
-// The ten scenes, easiest first. Each difference names the spot a
+// The twelve scenes, easiest first. Each difference names the spot a
 // player must click (560x420 scene coordinates) and how forgiving the
 // click radius is. The painters read the same ids to draw the twin.
 // Differences are spread across the whole picture and kept far enough
@@ -10,6 +10,7 @@ import { paintCafe, paintAlpine } from './paint-b.js';
 import { paintMarket, paintObservatory } from './paint-c.js';
 import { paintAquarium, paintLibrary } from './paint-d.js';
 import { paintFairground, paintDragon } from './paint-e.js';
+import { paintToyShop, paintBalloonFestival } from './paint-f.js';
 
 export const SCENES = [
   {
@@ -202,6 +203,55 @@ export const SCENES = [
       { id: 'egg-spots', x: 330, y: 374, r: 32, found: 'The egg spots turned yellow.' },
       { id: 'pearls', x: 428, y: 378, r: 32, found: 'The pearls turned pink.' },
       { id: 'goblet', x: 502, y: 344, r: 32, found: 'The golden goblet walked off.' },
+    ],
+  },
+  {
+    id: 'toyshop', name: 'The Clockwork Toy Shop', paint: paintToyShop, seconds: 315,
+    difficulty: 'Grandmaster', accent: '#5ee0c0',
+    intro: 'Seventeen lies among the toys. Mind the robot.',
+    differences: [
+      { id: 'plane-color', x: 92, y: 72, r: 32, found: 'The hanging plane was repainted.' },
+      { id: 'sign-star', x: 280, y: 38, r: 30, found: 'The gold star left the sign.' },
+      { id: 'rocket-window', x: 470, y: 74, r: 32, found: 'The rocket window went dark.' },
+      { id: 'robot-light', x: 80, y: 160, r: 30, found: 'The robot chest light turned red.' },
+      { id: 'teddy-bow', x: 178, y: 140, r: 30, found: 'The teddy bow was re-dyed.' },
+      { id: 'cuckoo-bird', x: 282, y: 118, r: 30, found: 'The cuckoo stayed home.' },
+      { id: 'doll-dress', x: 388, y: 152, r: 32, found: 'The doll changed her dress.' },
+      { id: 'drum-stripe', x: 488, y: 156, r: 30, found: 'The drum stripe changed colour.' },
+      { id: 'train-color', x: 170, y: 254, r: 34, found: 'The engine was repainted purple.' },
+      { id: 'jack-hat', x: 240, y: 170, r: 30, found: 'Jack got a new hat.' },
+      { id: 'top-color', x: 332, y: 258, r: 30, found: 'The spinning top changed colour.' },
+      { id: 'castle-flag', x: 433, y: 148, r: 30, found: 'The castle flag changed colour.' },
+      { id: 'horse-mane', x: 122, y: 324, r: 30, found: 'The rocking horse mane was re-dyed.' },
+      { id: 'blocks-letter', x: 201, y: 346, r: 30, found: 'The top block lost its Y.' },
+      { id: 'ball-stripe', x: 318, y: 376, r: 30, found: 'The ball stripe changed colour.' },
+      { id: 'car-color', x: 428, y: 368, r: 32, found: 'The wind-up car was repainted.' },
+      { id: 'xylophone-bar', x: 502, y: 366, r: 28, found: 'One xylophone bar changed colour.' },
+    ],
+  },
+  {
+    id: 'balloons', name: 'Balloon Festival', paint: paintBalloonFestival, seconds: 330,
+    difficulty: 'Grandmaster', accent: '#ffb84d',
+    intro: 'Eighteen lies over the vineyard. The last hunt.',
+    differences: [
+      { id: 'main-stripe', x: 185, y: 92, r: 34, found: 'One stripe of the big balloon was re-dyed.' },
+      { id: 'small-balloon', x: 72, y: 64, r: 28, found: 'The little balloon drifted off.' },
+      { id: 'bird-gone', x: 330, y: 52, r: 28, found: 'A bird left the flock.' },
+      { id: 'balloon-star', x: 425, y: 120, r: 34, found: 'The gold star left the balloon.' },
+      { id: 'teal-balloon', x: 512, y: 196, r: 30, found: 'That balloon was repainted red.' },
+      { id: 'purple-balloon', x: 62, y: 196, r: 30, found: 'That balloon was repainted teal.' },
+      { id: 'basket-flag', x: 226, y: 232, r: 28, found: 'The basket flag changed colour.' },
+      { id: 'balloon-number', x: 185, y: 188, r: 30, found: 'Balloon 7 is suddenly balloon 1.' },
+      { id: 'tent-stripe', x: 78, y: 300, r: 32, found: 'The tent stripes were re-dyed.' },
+      { id: 'windmill-blade', x: 492, y: 272, r: 32, found: 'A windmill blade snapped off.' },
+      { id: 'clock-hands', x: 300, y: 300, r: 28, found: 'The tower clock tells another time.' },
+      { id: 'grape-color', x: 188, y: 354, r: 30, found: 'The grapes ripened the wrong colour.' },
+      { id: 'umbrella-color', x: 386, y: 342, r: 30, found: 'The picnic umbrella was re-dyed.' },
+      { id: 'dog-bandana', x: 308, y: 382, r: 28, found: 'The dog got a new bandana.' },
+      { id: 'banner-letter', x: 300, y: 246, r: 28, found: 'The festival banner lost letters.' },
+      { id: 'plane-gone', x: 492, y: 44, r: 30, found: 'The banner plane flew off.' },
+      { id: 'sheep-color', x: 470, y: 376, r: 30, found: 'The black sheep turned white.' },
+      { id: 'sunflower-gone', x: 52, y: 358, r: 28, found: 'A sunflower head vanished.' },
     ],
   },
 ];
