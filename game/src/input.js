@@ -26,7 +26,8 @@ export function bindBoards(boards, { onMark, onHover }) {
 }
 
 // Arrows steer a ring on the original, Enter marks it.
-// H hint, M lens, P pause, R restart, B blitz, N advance after a clear.
+// H hint, M lens, P pause, R restart, B blitz, D daily hunt,
+// N advance after a clear.
 export function bindKeys(game, actions) {
   const STEP = 18;
   window.addEventListener('keydown', (event) => {
@@ -37,6 +38,7 @@ export function bindKeys(game, actions) {
     if (key === 'p' || key === 'escape') { actions.pause(); return; }
     if (key === 'r') { actions.restart(); return; }
     if (key === 'b') { actions.toggleBlitz(); return; }
+    if (key === 'd') { actions.toggleDaily(); return; }
     if (key === 'n' && game.phase !== 'playing' && game.phase !== 'paused') {
       actions.advance(); return;
     }

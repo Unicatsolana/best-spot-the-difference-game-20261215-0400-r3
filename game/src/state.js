@@ -21,7 +21,10 @@ export const HINT_STAGES = [
 export function newGame() {
   return {
     sceneIndex: 0,
-    mode: 'classic', // classic | blitz
+    mode: 'classic', // classic | blitz | daily
+    dailyQueue: null, // scene indices for today's Daily Hunt
+    dailyStep: 0,
+    dailyDate: null,
     score: 0,
     cleared: new Set(),
     stars: {}, // sceneIndex -> best stars this run
@@ -54,6 +57,9 @@ export function freshScene(sceneIndex) {
     combo: 0,
     marks: [], // transient feedback: {x, y, kind, at, gained, free, close}
     particles: [], // find bursts: {x, y, vx, vy, at, color}
+    dailyQueue: null,
+    dailyStep: 0,
+    dailyDate: null,
     reticle: null, // keyboard ring {x, y} once arrows are used
     hover: null, // magnifier position {x, y, twin} from the pointer
     timeBonus: 0,
@@ -76,6 +82,55 @@ export function startBlitz(game, sceneIndex = game.sceneIndex) {
   game.totalMistakes = 0;
   game.totalHints = 0;
   game.timeLeft = BLITZ_SECONDS;
+  return game;
+}
+
+// Daily Hunt: the same three scenes for everyone today, picked by a
+// seed made from the date, so two players on the same day hunt the
+// same three pictures in the same order and can compare one score.
+export const DAILY_SCENES = 3;
+
+export function todayKey(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+export function dailyScenesFor(dateKey, count = DAILY_SCENES) {
+  let seed = 2166136261;
+  for (const ch of String(dateKey)) {
+    seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
+  }
+  const next = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const order = SCENES.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order.slice(0, Math.min(count, SCENES.length));
+}
+
+// Start today's Daily Hunt: fresh score and counters, then the three
+// seeded scenes back to back on their own classic clocks. Running out
+// of time ends the run; clearing all three gives the score line.
+export function startDaily(game, dateKey = todayKey()) {
+  const stars = game.stars;
+  const cleared = game.cleared;
+  const queue = dailyScenesFor(dateKey);
+  Object.assign(game, freshScene(queue[0]));
+  game.sceneIndex = queue[0];
+  game.mode = 'daily';
+  game.dailyQueue = queue;
+  game.dailyStep = 0;
+  game.dailyDate = dateKey;
+  game.score = 0;
+  game.cleared = cleared;
+  game.stars = stars;
+  game.totalFound = 0;
+  game.totalMistakes = 0;
+  game.totalHints = 0;
   return game;
 }
 
@@ -157,7 +212,11 @@ export function clearScene(game) {
   game.score += game.timeBonus;
   game.cleared.add(game.sceneIndex);
   game.stars[game.sceneIndex] = Math.max(game.stars[game.sceneIndex] || 0, starsFor(game));
-  game.phase = game.sceneIndex === SCENES.length - 1 ? 'finished' : 'cleared';
+  if (game.mode === 'daily' && game.dailyQueue) {
+    game.phase = game.dailyStep >= game.dailyQueue.length - 1 ? 'finished' : 'cleared';
+  } else {
+    game.phase = game.sceneIndex === SCENES.length - 1 ? 'finished' : 'cleared';
+  }
 }
 
 // Stars for the clear card: mistakes and hints are what cost them.

@@ -297,9 +297,17 @@ export function createRenderer(els) {
     if (!els.goalMain || !els.goalSide) return;
     const total = game.scene.differences.length;
     const left = remaining(game);
-    const key = `${game.mode}|${game.sceneIndex}|${game.found.size}|${game.started}|${game.phase}`;
+    const key = `${game.mode}|${game.sceneIndex}|${game.found.size}|${game.started}|${game.phase}|${game.dailyStep}`;
     if (key === goalKey) return;
     goalKey = key;
+    if (game.mode === 'daily' && game.phase === 'playing') {
+      els.goalMain.innerHTML =
+        `DAILY HUNT · <span class="n">${left} still hiding</span> in ${game.scene.name}`;
+      els.goalSide.textContent =
+        `Scene ${game.dailyStep + 1} of ${game.dailyQueue.length} · same three hunts ` +
+        `for everyone today (${game.dailyDate}) · clear all three for your score line`;
+      return;
+    }
     if (game.mode === 'blitz' && game.phase === 'playing') {
       els.goalMain.innerHTML =
         `BLITZ · <span class="n">${left} still hiding</span> in ${game.scene.name}`;
@@ -398,6 +406,16 @@ export function createRenderer(els) {
         `${remaining(game)} still hiding in ${game.scene.name}. The clock is stopped.`;
       els.overlayScore.textContent = `Score ${game.score} · ${formatTime(game.timeLeft)} left`;
       els.overlayButton.textContent = 'Resume';
+    } else if (game.phase === 'finished' && game.mode === 'daily') {
+      els.overlayStars.textContent = '★★★';
+      els.overlayTitle.textContent = 'Daily Hunt clear!';
+      els.overlayText.textContent =
+        `Daily Hunt ${game.dailyDate} — all ${game.dailyQueue.length} scenes, ` +
+        `${game.totalFound} differences, ${Math.round(accuracy(game) * 100)}% accuracy, ` +
+        `${game.totalMistakes} wrong clicks, ${game.totalHints} hints. ` +
+        `Same three hunts for everyone today: beat that.`;
+      els.overlayScore.textContent = `Daily score ${game.score}`;
+      els.overlayButton.textContent = 'Play daily again';
     } else if (game.phase === 'finished') {
       els.overlayStars.textContent = '★★★';
       els.overlayTitle.textContent = 'Every twin caught!';
@@ -415,6 +433,16 @@ export function createRenderer(els) {
         `${game.found.size} differences, ${game.mistakes} wrong clicks, ${game.hintsUsed} hints.`;
       els.overlayScore.textContent = `Score ${game.score} · time bonus +${game.timeBonus}`;
       els.overlayButton.textContent = 'Next scene';
+    } else if (game.phase === 'timeup' && game.mode === 'daily') {
+      els.overlayStars.textContent = '☆☆☆';
+      els.overlayTitle.textContent = 'Daily Hunt over';
+      els.overlayText.textContent =
+        `Out of time on scene ${game.dailyStep + 1} of ${game.dailyQueue.length} ` +
+        `(${game.scene.name}) — the ones still hiding are ringed in red. ` +
+        `Tomorrow brings three new hunts.`;
+      els.overlayScore.textContent =
+        `Daily score ${game.score} · ${game.totalFound} differences found`;
+      els.overlayButton.textContent = 'Daily again';
     } else if (game.phase === 'timeup' && game.mode === 'blitz') {
       els.overlayStars.textContent = '☆☆☆';
       els.overlayTitle.textContent = 'Blitz over';

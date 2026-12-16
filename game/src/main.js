@@ -2,7 +2,7 @@
 import { SCENES } from './scenes.js';
 import {
   newGame, freshScene, markSpot, requestHint, tickClock, remaining, togglePause,
-  startBlitz,
+  startBlitz, startDaily, todayKey,
 } from './state.js';
 import { createRenderer } from './render.js';
 import { bindBoards, bindKeys } from './input.js';
@@ -29,6 +29,7 @@ const els = {
   pips: document.getElementById('pips'),
   hintButton: document.getElementById('btn-hint'),
   blitzButton: document.getElementById('btn-blitz'),
+  dailyButton: document.getElementById('btn-daily'),
   lensButton: document.getElementById('btn-lens'),
   scenesButton: document.getElementById('btn-scenes'),
   pauseButton: document.getElementById('btn-pause'),
@@ -86,28 +87,40 @@ SCENES.forEach((scene, i) => {
 // Picking a scene from the dots or the menu starts a classic hunt.
 // The one exception is a blitz clear: the next scene inherits the
 // blitz clock, already running, so the run never pauses for a card.
-function startScene(index, { blitzClock = null } = {}) {
+function startScene(index, { blitzClock = null, keepDaily = false } = {}) {
   const keep = {
     score: game.score, cleared: game.cleared, stars: game.stars,
     totalFound: game.totalFound, totalMistakes: game.totalMistakes,
     totalHints: game.totalHints,
+    dailyQueue: keepDaily ? game.dailyQueue : null,
+    dailyStep: keepDaily ? game.dailyStep : 0,
+    dailyDate: keepDaily ? game.dailyDate : null,
   };
   Object.assign(game, freshScene(index), keep);
   game.sceneIndex = index;
-  game.mode = blitzClock === null ? 'classic' : 'blitz';
+  game.mode = blitzClock !== null ? 'blitz' : keepDaily ? 'daily' : 'classic';
   if (blitzClock !== null) {
     game.timeLeft = blitzClock;
     game.started = true;
   }
   renderer.hideOverlay();
   closeMenu();
-  renderer.setMessage(blitzClock === null
-    ? game.scene.intro
-    : `<b>Blitz:</b> ${game.scene.name} — same clock, keep finding.`);
+  if (blitzClock !== null) {
+    renderer.setMessage(`<b>Blitz:</b> ${game.scene.name} — same clock, keep finding.`);
+  } else if (keepDaily) {
+    renderer.setMessage(
+      `<b>Daily Hunt ${game.dailyDate}:</b> scene ${game.dailyStep + 1} of ` +
+      `${game.dailyQueue.length} — ${game.scene.name}.`);
+  } else {
+    renderer.setMessage(game.scene.intro);
+  }
 }
 
 function restartScene() {
-  if (game.mode === 'blitz') {
+  if (game.mode === 'daily') {
+    // A daily run is one attempt: restarting means the whole hunt.
+    toggleDaily(true);
+  } else if (game.mode === 'blitz') {
     startBlitz(game, game.sceneIndex);
     renderer.hideOverlay();
     closeMenu();
@@ -131,10 +144,29 @@ function toggleBlitz() {
   }
 }
 
+// Daily Hunt: the same three scenes for everyone today, seeded by
+// the date. Clear all three and the overlay gives one score line to
+// compare; run out of time and the run ends there.
+function toggleDaily(restart = false) {
+  if (game.mode === 'daily' && !restart) {
+    startScene(game.sceneIndex);
+    renderer.setMessage(game.scene.intro);
+    return;
+  }
+  startDaily(game);
+  renderer.hideOverlay();
+  closeMenu();
+  const names = game.dailyQueue.map((i) => SCENES[i].name).join(' · ');
+  renderer.setMessage(
+    `<b>Daily Hunt ${game.dailyDate}:</b> ${names}. Same three hunts for everyone today.`);
+}
+
 function advance() {
   if (game.phase === 'paused') { pause(); return; }
   if (game.phase === 'finished') {
-    if (game.mode === 'blitz') {
+    if (game.mode === 'daily') {
+      toggleDaily(true);
+    } else if (game.mode === 'blitz') {
       startBlitz(game, 0);
       renderer.hideOverlay();
       renderer.setMessage('<b>Blitz:</b> 60 seconds. Every find buys +3 seconds.');
@@ -146,6 +178,9 @@ function advance() {
   } else if (game.phase === 'cleared') {
     if (game.mode === 'blitz') {
       startScene(game.sceneIndex + 1, { blitzClock: game.timeLeft });
+    } else if (game.mode === 'daily') {
+      game.dailyStep += 1;
+      startScene(game.dailyQueue[game.dailyStep], { keepDaily: true });
     } else {
       startScene(game.sceneIndex + 1);
     }
@@ -286,9 +321,11 @@ bindBoards([els.left, els.right], {
 });
 bindKeys(game, {
   mark, hint, restart: restartScene, advance, pause, toggleLens, toggleBlitz,
+  toggleDaily: () => toggleDaily(),
 });
 els.hintButton.addEventListener('click', hint);
 els.blitzButton.addEventListener('click', toggleBlitz);
+els.dailyButton.addEventListener('click', () => toggleDaily());
 els.lensButton.addEventListener('click', toggleLens);
 els.scenesButton.addEventListener('click', openMenu);
 els.pauseButton.addEventListener('click', pause);
@@ -307,6 +344,15 @@ function applyStaging() {
   const scene = Math.min(SCENES.length, Math.max(1, Number(params.get('scene')) || 1));
   startScene(scene - 1);
   if (params.get('blitz') === '1') game.mode = 'blitz';
+  if (params.get('daily') === '1') {
+    // Stage the last leg of today's hunt on the chosen scene.
+    const n = SCENES.length;
+    const idx = scene - 1;
+    game.mode = 'daily';
+    game.dailyQueue = [(idx - 2 + n) % n, (idx - 1 + n) % n, idx];
+    game.dailyStep = 2;
+    game.dailyDate = todayKey();
+  }
   // A staged shot is mid-hunt: the clock has started.
   game.started = true;
   const foundCount = Math.min(
@@ -356,8 +402,8 @@ function applyStaging() {
     }
   }
   if (params.get('stars') === '1') {
-    game.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 2, 5: 1, 6: 2, 7: 1, 8: 2, 9: 1, 10: 1 };
-    game.cleared = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    game.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 2, 5: 1, 6: 2, 7: 1, 8: 2, 9: 1, 10: 1, 11: 2, 12: 1 };
+    game.cleared = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   }
   if (params.get('menu') === '1') openMenu();
   if (foundCount > 0) {
@@ -381,6 +427,13 @@ function frame(now) {
   if (game.phase === 'playing' && game.started && game.timeLeft <= 5.5) {
     const second = Math.ceil(game.timeLeft);
     if (second !== lastTickSecond) { lastTickSecond = second; soundTick(); }
+  }
+  const dailyLabel = game.mode === 'daily'
+    ? `Daily on · ${game.dailyStep + 1}/${game.dailyQueue.length}`
+    : `Daily Hunt ${todayKey().slice(5)}`;
+  if (els.dailyButton.textContent !== dailyLabel) {
+    els.dailyButton.textContent = dailyLabel;
+    els.dailyButton.classList.toggle('on', game.mode === 'daily');
   }
   const blitzLabel = game.mode === 'blitz' ? 'Blitz on · +3s/find' : 'Blitz 60s';
   if (els.blitzButton.textContent !== blitzLabel) {

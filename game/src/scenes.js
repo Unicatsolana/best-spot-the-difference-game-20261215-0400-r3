@@ -1,4 +1,4 @@
-// The twelve scenes, easiest first. Each difference names the spot a
+// The fourteen scenes, easiest first. Each difference names the spot a
 // player must click (560x420 scene coordinates) and how forgiving the
 // click radius is. The painters read the same ids to draw the twin.
 // Differences are spread across the whole picture and kept far enough
@@ -11,6 +11,7 @@ import { paintMarket, paintObservatory } from './paint-c.js';
 import { paintAquarium, paintLibrary } from './paint-d.js';
 import { paintFairground, paintDragon } from './paint-e.js';
 import { paintToyShop, paintBalloonFestival } from './paint-f.js';
+import { paintPirateCove, paintWizardWorkshop } from './paint-g.js';
 
 export const SCENES = [
   {
@@ -232,7 +233,7 @@ export const SCENES = [
   {
     id: 'balloons', name: 'Balloon Festival', paint: paintBalloonFestival, seconds: 330,
     difficulty: 'Grandmaster', accent: '#ffb84d',
-    intro: 'Eighteen lies over the vineyard. The last hunt.',
+    intro: 'Eighteen lies over the vineyard.',
     differences: [
       { id: 'main-stripe', x: 185, y: 92, r: 34, found: 'One stripe of the big balloon was re-dyed.' },
       { id: 'small-balloon', x: 72, y: 64, r: 28, found: 'The little balloon drifted off.' },
@@ -252,6 +253,59 @@ export const SCENES = [
       { id: 'plane-gone', x: 492, y: 44, r: 30, found: 'The banner plane flew off.' },
       { id: 'sheep-color', x: 470, y: 376, r: 30, found: 'The black sheep turned white.' },
       { id: 'sunflower-gone', x: 52, y: 358, r: 28, found: 'A sunflower head vanished.' },
+    ],
+  },
+  {
+    id: 'pirate', name: 'Pirate Cove', paint: paintPirateCove, seconds: 345,
+    difficulty: 'Grandmaster', accent: '#f2852e',
+    intro: 'Nineteen lies at sunset, ship to shore.',
+    differences: [
+      { id: 'gull-gone', x: 72, y: 58, r: 28, found: 'A gull slipped away.' },
+      { id: 'flag-color', x: 188, y: 52, r: 30, found: 'The pirate flag was re-dyed.' },
+      { id: 'coconut-gone', x: 452, y: 94, r: 30, found: 'A coconut dropped off the palm.' },
+      { id: 'bird-gone', x: 528, y: 44, r: 28, found: 'The far gull slipped away.' },
+      { id: 'frond-gone', x: 505, y: 92, r: 30, found: 'A palm frond snapped off.' },
+      { id: 'lantern-off', x: 66, y: 152, r: 28, found: 'The stern lantern went out.' },
+      { id: 'sail-emblem', x: 206, y: 140, r: 34, found: 'The skull became an anchor.' },
+      { id: 'sign-arrow', x: 348, y: 168, r: 30, found: 'The GOLD sign points the other way.' },
+      { id: 'cannonballs', x: 230, y: 190, r: 30, found: 'The top cannonball walked off.' },
+      { id: 'distant-sail', x: 302, y: 200, r: 30, found: 'The far ship changed its sails.' },
+      { id: 'porthole-light', x: 118, y: 238, r: 28, found: 'A porthole went dark.' },
+      { id: 'map-x', x: 418, y: 238, r: 30, found: 'The X moved on the treasure map.' },
+      { id: 'turtle-gone', x: 508, y: 262, r: 30, found: 'The turtle wandered off.' },
+      { id: 'rowboat-color', x: 308, y: 292, r: 32, found: 'The rowboat was repainted.' },
+      { id: 'chest-lid', x: 82, y: 356, r: 34, found: 'Someone shut the treasure chest.' },
+      { id: 'gem-color', x: 196, y: 368, r: 30, found: 'The big gem changed colour.' },
+      { id: 'bottle-gone', x: 300, y: 372, r: 28, found: 'The message bottle washed away.' },
+      { id: 'sandcastle-flag', x: 414, y: 356, r: 30, found: 'The sandcastle flag was re-dyed.' },
+      { id: 'starfish-color', x: 508, y: 374, r: 30, found: 'The starfish turned purple.' },
+    ],
+  },
+  {
+    id: 'wizard', name: "The Wizard's Workshop", paint: paintWizardWorkshop, seconds: 360,
+    difficulty: 'Grandmaster', accent: '#b18cff',
+    intro: 'Twenty lies among the potions. The last hunt.',
+    differences: [
+      { id: 'owl-hat', x: 92, y: 46, r: 28, found: 'The owl got a new hat.' },
+      { id: 'potion-color', x: 176, y: 84, r: 28, found: 'That potion turned pink.' },
+      { id: 'moon-phase', x: 280, y: 62, r: 32, found: 'The moon became a crescent.' },
+      { id: 'herb-gone', x: 392, y: 70, r: 28, found: 'A herb bundle vanished.' },
+      { id: 'candle-flame', x: 488, y: 66, r: 28, found: 'The tall candle went out.' },
+      { id: 'window-star', x: 280, y: 140, r: 28, found: 'A constellation line is missing.' },
+      { id: 'book-spine', x: 72, y: 176, r: 30, found: 'The gold spellbook turned purple.' },
+      { id: 'jar-frog', x: 168, y: 174, r: 30, found: 'The jar frog escaped.' },
+      { id: 'crystal-ball', x: 398, y: 164, r: 32, found: 'The crystal mist turned pink.' },
+      { id: 'scroll-ribbon', x: 482, y: 174, r: 28, found: 'A scroll ribbon changed colour.' },
+      { id: 'hat-star', x: 90, y: 240, r: 30, found: 'A star left the wizard hat.' },
+      { id: 'broom-band', x: 166, y: 238, r: 28, found: 'The broom band was re-dyed.' },
+      { id: 'cauldron-brew', x: 280, y: 262, r: 36, found: 'The brew turned purple.' },
+      { id: 'spellbook-rune', x: 380, y: 282, r: 32, found: 'The page rune became a moon.' },
+      { id: 'cat-patch', x: 490, y: 286, r: 30, found: 'The workshop cat lost its patch.' },
+      { id: 'rug-moon', x: 92, y: 386, r: 32, found: 'The rug moon turned pink.' },
+      { id: 'spill-color', x: 192, y: 380, r: 28, found: 'The spilled potion turned pink.' },
+      { id: 'fire-log', x: 280, y: 368, r: 30, found: 'A fire log is missing.' },
+      { id: 'mushroom-color', x: 398, y: 356, r: 28, found: 'One mushroom cap turned blue.' },
+      { id: 'key-gone', x: 500, y: 374, r: 28, found: 'The golden key walked off.' },
     ],
   },
 ];

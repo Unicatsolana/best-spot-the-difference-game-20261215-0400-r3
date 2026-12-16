@@ -157,7 +157,7 @@
   .menu-card h2 { font-size: 27px; }
   .menu-card .sub { margin-bottom: 14px; }
   .scene-grid {
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; text-align: left;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; text-align: left;
   }
   .scene-card {
     background: #1d1533; border: 2px solid var(--panel-edge); border-radius: 16px;
@@ -185,7 +185,7 @@
   <header>
     <div class="brand">
       <h1>Double <span class="take">Take</span></h1>
-      <p>Spot the difference · <b id="scene-name">Picnic Meadow</b> · 12 scenes, 157 differences</p>
+      <p>Spot the difference · <b id="scene-name">Picnic Meadow</b> · 14 scenes, 196 differences</p>
     </div>
     <div class="hud">
       <div class="stat">
@@ -228,6 +228,7 @@
   <div class="controls">
     <button id="btn-hint" type="button">Hint</button>
     <button id="btn-blitz" class="ghost" type="button" title="Blitz mode: one 60-second clock, +3 seconds per find (B)">Blitz 60s</button>
+    <button id="btn-daily" class="ghost" type="button" title="Daily Hunt: the same three scenes for everyone today, seeded by the date (D)">Daily Hunt</button>
     <button id="btn-lens" class="ghost on" type="button" title="Magnifier lens (M)">Lens on</button>
     <button id="btn-scenes" class="ghost" type="button">Scenes</button>
     <button id="btn-pause" class="ghost" type="button">Pause</button>
@@ -240,6 +241,7 @@
   <p class="keys">
     Hover for the magnifier lens · quick finds build a combo ·
     <kbd>B</kbd> blitz (60s clock, +3s per find) ·
+    <kbd>D</kbd> daily hunt (same three scenes for everyone today) ·
     <kbd>H</kbd> hint (twice for exact rings) · <kbd>M</kbd> lens · <kbd>P</kbd> pause ·
     <kbd>R</kbd> restart · arrow keys move the ring, <kbd>Enter</kbd> marks it
   </p>
@@ -260,10 +262,11 @@
 
 <div class="overlay" id="menu">
   <div class="card menu-card">
-    <h2>Twelve scenes, 157 lies</h2>
+    <h2>Fourteen scenes, 196 lies</h2>
     <p class="sub">Two pictures. One of them is lying. Pick a hunt — every scene
       is open, and the lies get sneakier as you go. Or hit Blitz: one
-      60-second clock, +3 seconds for every find.</p>
+      60-second clock, +3 seconds for every find. Or the Daily Hunt:
+      the same three scenes for everyone today, seeded by the date.</p>
     <div class="scene-grid" id="scene-grid"></div>
     <div class="row">
       <button id="menu-close" class="ghost" type="button">Back to the hunt</button>
